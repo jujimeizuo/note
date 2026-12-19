@@ -1,9 +1,10 @@
 - "2026":
   - "2026-12-19":
+    - function: performance | faster MkDocs builds | on-demand KaTeX and GLightbox | lazy loading for images
+  - "2026-02-11":
     - newpage:
         text: CS > SYS > CMU 15-445 > Project 1 - Buffer Pool Manager
         href: /cs/sys/cmu-15-445/buffer-pool-manager/
-    - function: performance | faster MkDocs builds | on-demand KaTeX and GLightbox | lazy loading for images
   - "2026-02-09":
     - newpage:
         text: CS > SYS > CMU 15-445 > Project 0 - C++ Primer
