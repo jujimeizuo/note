@@ -6,7 +6,7 @@
     }
     var frame = document.querySelector(".giscus-frame")
     var theme = document.querySelector("body").getAttribute("data-md-color-scheme") === "slate" ? "transparent_dark" : "light"
-    frame.contentWindow.postMessage(
+    frame?.contentWindow.postMessage(
       { giscus: { setConfig: { theme } } },
       "https://giscus.app"
     )
@@ -91,7 +91,7 @@ window.toggleScheme = () => {
 
   var frame = document.querySelector(".giscus-frame")
   var theme = scheme === "slate" ? "transparent_dark" : "light"
-  frame.contentWindow.postMessage(
+  frame?.contentWindow.postMessage(
     { giscus: { setConfig: { theme } } },
     "https://giscus.app"
   )

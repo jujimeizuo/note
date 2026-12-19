@@ -1,14 +1,20 @@
-.md-nav__list a.is-active {
-  color: var(--md-default-fg-color--light);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-[data-md-color-scheme="slate"] .md-nav__list a.is-active {
-  color: #969696;
-}
+/* Use Material's active section. Older browsers keep the full TOC visible. */
+@supports selector(:has(*)) {
+  .md-sidebar--secondary:has(.md-nav__link--active) li:not(:has(.md-nav__link--active)) > .md-nav {
+    display: none;
+  }
 
-.md-sidebar--secondary .md-nav > .md-nav__list > li > a + .md-nav {
-  display: none;
-}
-.md-sidebar--secondary .md-nav > .md-nav__list > li > a.is-active + .md-nav {
-  display: block;
+  .md-sidebar--secondary li:has(.md-nav__link--active) > a {
+    color: var(--md-default-fg-color--light);
+  }
+
+  [data-md-color-scheme="slate"] .md-sidebar--secondary li:has(.md-nav__link--active) > a {
+    color: #969696;
+  }
 }
