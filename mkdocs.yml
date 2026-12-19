@@ -182,6 +182,7 @@ nav:
       - CMU 15-445:
         - cs/sys/cmu-15-445/index.md
         - Project 0 - C++ Primer: cs/sys/cmu-15-445/c++-primer.md
+        - Project 1 - Buffer Pool Manager: cs/sys/cmu-15-445/buffer-pool-manager.md
       - MIT 6.5840:
         - cs/sys/mit-6.5840/index.md
         - Lab1 - MapReduce: cs/sys/mit-6.5840/mr.md
