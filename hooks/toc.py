@@ -9,7 +9,7 @@ from mkdocs.config.defaults import MkDocsConfig
 from mkdocs.structure.pages import Page
 from mkdocs.structure.files import Files
 
-from utils.toc import get_statistics, get_update_time
+from utils.toc import get_statistics, get_update_time, prepare_commit_times
 
 enabled = os.getenv("TOC", "1") == "1" or os.getenv("FULL", "0") == "true"
 logger = logging.getLogger("mkdocs.hooks.toc")
@@ -24,7 +24,7 @@ TEMPLATE_DIR = os.path.join(HOOKS_DIR, "templates/toc.html")
 IGNORE_DIR = os.path.join(HOOKS_DIR, "..", ".ignored-commits")
 
 with open(TEMPLATE_DIR, "r", encoding="utf-8") as file:
-    TEMPLATE = file.read()
+    TEMPLATE = Template(file.read())
 
 # IGNORE_COMMITS = [
 #     {"cs/system/cs1/topic1.md": "859970b504aa527030420ff9fbfffdb1b62d71f1"},
@@ -34,6 +34,12 @@ with open(IGNORE_DIR, "r", encoding="utf-8") as file:
     IGNORE_COMMITS = [
         line.strip() for line in file if line.strip() and not line.startswith("#")
     ]
+
+
+def on_pre_build(config: MkDocsConfig, **kwargs) -> None:
+    if enabled and not IGNORE_COMMITS:
+        prepare_commit_times(config.docs_dir)
+
 
 def on_page_markdown(
     markdown: str, page: Page, config: MkDocsConfig, files: Files, **kwargs
@@ -45,7 +51,7 @@ def on_page_markdown(
     toc_yml = markdown.split("{{ BEGIN_TOC }}")[1].split("{{ END_TOC }}")[0]
     toc = yaml.load(toc_yml, Loader=yaml.FullLoader)
     toc_items = _get_toc_items(toc, os.path.dirname(page.file.abs_src_path))
-    toc_html = Template(TEMPLATE).render(items=toc_items)
+    toc_html = TEMPLATE.render(items=toc_items)
     markdown = re.sub(
         r"\{\{ BEGIN_TOC \}\}.*\{\{ END_TOC \}\}",
         toc_html,

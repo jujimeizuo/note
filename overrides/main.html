@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% set content = page.content if page and page.content else "" %}
+{% set has_math = 'class="arithmatex"' in content %}
+{% set first_heading = page.toc | first if page and page.toc %}
+{% set has_toc = first_heading and "toc.integrate" not in config.theme.features
+    and "toc" not in (page.meta.hide or [])
+    and (first_heading.level != 1 or first_heading.children) %}
+
 {% block htmltitle %}
   {% if page.meta and page.meta.home %}
     <title>{{ config.site_name }}</title>
@@ -8,8 +15,40 @@
   {% endif %}
 {% endblock %}
 
+{% block fonts %}
+  {{ super() }}
+  {% for url in config.extra.font_stylesheets %}
+    <link rel="stylesheet" href="{{ url }}" media="print" onload="this.onload=null;this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ url }}"></noscript>
+  {% endfor %}
+{% endblock %}
+
 {% block styles %}
   {{ super() }}
+  {% if has_math %}
+    <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/utils/katex.min.css">
+    <script defer src="https://cdn.jujimeizuo.cn/utils/katex.min.js"></script>
+    <script defer src="{{ 'js/katex.js' | url }}"></script>
+  {% endif %}
+  {% if 'task-list' in content %}
+    <link rel="stylesheet" href="{{ 'css/tasklist.css' | url }}">
+  {% endif %}
+  {% if 'class="card' in content or 'class="file-block' in content %}
+    <link rel="stylesheet" href="{{ 'css/card.css' | url }}">
+  {% endif %}
+  {% if 'flink-list' in content %}
+    <link rel="stylesheet" href="{{ 'css/flink.css' | url }}">
+  {% endif %}
+  {% if page.meta and page.meta.changelog %}
+    <link rel="stylesheet" href="{{ 'css/timeline.css' | url }}">
+    <link rel="stylesheet" href="{{ 'css/changelog_extra.css' | url }}">
+  {% endif %}
+  {% if 'index-item-wrapper' in content %}
+    <link rel="stylesheet" href="{{ 'css/toc_extra.css' | url }}">
+  {% endif %}
+  {% if has_toc %}
+    <link rel="stylesheet" href="{{ 'css/fold_toc.css' | url }}">
+  {% endif %}
   {% if page.meta and page.meta.counter %}
     <link rel="stylesheet" href="{{ 'css/counter.css' | url }}">
   {% endif %}
@@ -32,14 +71,11 @@
     <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner">
-          {% if page.meta and page.meta.hide and "toc" in page.meta.hide %}
-          {% else %}
+          {% if has_toc %}
             {% include "partials/toc.html" %}
           {% endif %}
         </div>
       </div>
     </div>
-    <script src="/js/toc.js" defer></script>
-    <link rel="stylesheet" href="/css/fold_toc.css">
   {% endif %}
 {% endblock %}

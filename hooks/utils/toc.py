@@ -5,20 +5,11 @@ from git import Repo, Git
 
 
 def _words_count(markdown: str) -> tuple[int, int, int]:
-    chinese, english, codes = _split_markdown(markdown)
-    code_lines = 0
-    words = len(chinese) + len(english.split())
-    for code in codes:
-        code_lines += len(code.splitlines()) - 2
+    markdown, codes = _clean_markdown(markdown)
+    words = len(re.findall(r"[\u4e00-\u9fa5]|[a-zA-Z0-9]+", markdown))
+    code_lines = sum(len(code.splitlines()) - 2 for code in codes)
     read_time = round(words / 300 + code_lines / 80)
     return words, code_lines, read_time
-
-
-def _split_markdown(markdown: str) -> tuple[str, str, list]:
-    markdown, codes = _clean_markdown(markdown)
-    chinese = "".join(re.findall(r"[\u4e00-\u9fa5]", markdown))
-    english = " ".join(re.findall(r"[a-zA-Z0-9]*?(?![a-zA-Z0-9])", markdown))
-    return chinese, english, codes
 
 
 def _clean_markdown(markdown: str) -> tuple[str, list]:
@@ -65,6 +56,24 @@ def get_statistics(path, base):
 
 
 _repo_cache = {}
+_commit_times = {}
+
+
+def prepare_commit_times(docs_dir: str) -> None:
+    """Read all Markdown dates in one Git invocation per build, including serve rebuilds."""
+    _commit_times.clear()
+    repo = Repo(docs_dir, search_parent_directories=True)
+    history = repo.git.log(
+        "--format=%at", "--name-only", "-z", "--no-renames", "--",
+        os.path.join(docs_dir, "*.md"),
+    )
+    # Git emits a timestamp followed by NUL-delimited paths, newest commit first.
+    for entry in history.split("\0"):
+        if entry.isdigit():
+            timestamp = int(entry)
+        elif entry:
+            path = os.path.join(repo.working_tree_dir, entry.lstrip("\n"))
+            _commit_times.setdefault(path, timestamp)
 
 
 def _get_repo(path: str) -> Git:
@@ -105,6 +114,9 @@ def get_latest_commit_timestamp(path: str, ignore_commits: list[str]) -> int:
     """
 
     realpath = os.path.realpath(path)
+    if not ignore_commits and realpath in _commit_times:
+        return _commit_times[realpath]
+
     repo = _get_repo(realpath)
 
     if ignore_commits:

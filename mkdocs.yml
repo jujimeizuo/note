@@ -21,6 +21,7 @@ theme:
     - navigation.tabs
     - navigation.footer
     - navigation.indexes
+    - navigation.prune
   font: false
   palette:
     - scheme: default
@@ -67,6 +68,9 @@ validation:
     unrecognized_links: ignore
 
 extra:
+  font_stylesheets:
+    - https://cdn.jujimeizuo.cn/maple/maplemono.css
+    - https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/jujimeizuo/
@@ -79,20 +83,8 @@ extra:
     property: G-CY82KV89G2
 
 extra_css:
-  - https://cdn.jujimeizuo.cn/utils/katex.min.css
-  - https://cdn.jujimeizuo.cn/maple/maplemono.css
-  - https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css
-  - css/tasklist.css
   - css/custom.css
-  - css/card.css
-  - css/flink.css
-  - css/changelog_extra.css
-  - css/toc_extra.css
   - css/svg_extra.css
-
-extra_javascript:
-  - https://cdn.jujimeizuo.cn/utils/katex.min.js
-  - js/katex.js
 
 plugins:
   - rss:
@@ -127,6 +119,7 @@ plugins:
   
 
 hooks:
+  - hooks/assets.py
   - hooks/theme_override.py
   - hooks/linkbackward.py
   - hooks/toc.py

@@ -26,7 +26,7 @@ CACHE = True
 def on_page_markdown(
     markdown: str, page: Page, config: MkDocsConfig, files: Files, **kwargs
 ) -> str:
-    if not enabled:
+    if not enabled or r"\automata" not in markdown:
         return markdown
 
     def _replace_automata(matched: re.Match) -> str:

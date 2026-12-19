@@ -8,7 +8,11 @@ from mkdocs.structure.nav import Page
 
 from typing import Optional
 
-enabled = os.getenv("THEME", "0") == "1" or os.getenv("FULL", "0") == "true"
+# Only parse the page when there are navigation labels to promote.
+SECTION_LABELS = set()
+enabled = bool(SECTION_LABELS) and (
+    os.getenv("THEME", "0") == "1" or os.getenv("FULL", "0") == "true"
+)
 logger = logging.getLogger("mkdocs.hooks.theme_override")
 
 if enabled:
@@ -26,14 +30,8 @@ def on_post_page(output: str, *, page: Page, config: MkDocsConfig) -> Optional[s
         ".md-nav--lifted>.md-nav__list>.md-nav__item>.md-nav>.md-nav__list>.md-nav__item"
     )
     for nav in navs:
-        if nav.select("label") and nav.select("label")[0].text.strip() in [
-            # "misc",
-            # "blockchain",
-            # "crypto",
-            # "web",
-            # "reverse",
-            # "pwn",
-        ]:
+        label = nav.find("label")
+        if label and label.get_text(strip=True) in SECTION_LABELS:
             nav["class"].append("md-nav__item--section")
 
     return str(soup)

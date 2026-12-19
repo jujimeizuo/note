@@ -1,10 +1,15 @@
 {% extends "main.html" %}
 
 {% block extrahead %}
-  <link rel="stylesheet" href="css/cards/base.css" />
-  <link rel="stylesheet" href="css/cards/cards.css" />
-  <script type="module" crossorigin src="/assets/cards/index.caca6175.js"></script>
-  <link rel="stylesheet" href="/assets/cards/index.c9fa2768.css">
+  <link rel="stylesheet" media="(min-width: 961px)" href="css/cards/base.css" />
+  <link rel="stylesheet" media="(min-width: 961px)" href="css/cards/cards.css" />
+  <link rel="stylesheet" media="(min-width: 961px)" href="/assets/cards/index.c9fa2768.css">
+  <script type="module">
+    const desktop = matchMedia("(min-width: 961px)");
+    const loadCard = () => import("/assets/cards/index.caca6175.js");
+    if (desktop.matches) loadCard();
+    else desktop.addEventListener("change", loadCard, { once: true });
+  </script>
   <style>
     body {
       background-image: url(/assets/images/home/light.jpg);

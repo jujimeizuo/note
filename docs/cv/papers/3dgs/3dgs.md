@@ -438,7 +438,7 @@ $$
 
 ### Office Scenes
 <center>
-<video src="/assets/images/cv/slam/3dgs-office-scenes-train.mp4" controls width="100%">
+<video src="/assets/images/cv/slam/3dgs-office-scenes-train.mp4" preload="none" controls width="100%">
 </video>
 </center>
 
