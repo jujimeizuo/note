@@ -17,10 +17,19 @@
 
 {% block fonts %}
   {{ super() }}
-  {% for url in config.extra.font_stylesheets %}
-    <link rel="stylesheet" href="{{ url }}" media="print" onload="this.onload=null;this.media='all'">
-    <noscript><link rel="stylesheet" href="{{ url }}"></noscript>
-  {% endfor %}
+  {% set is_home = page and page.meta.home %}
+  {% set kai = "assets/fonts/NoteKaiHome-Regular.woff2" if is_home else "assets/fonts/NoteKai-Regular.woff2" %}
+  <link rel="preload" href="{{ 'assets/fonts/NoteMono-Regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {% if is_home %}
+    <link rel="preload" href="{{ kai | url }}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+  <style>
+    @font-face {
+      font-family: "Note Kai";
+      src: url("{{ kai | url }}") format("woff2");
+      font-display: swap;
+    }
+  </style>
 {% endblock %}
 
 {% block styles %}

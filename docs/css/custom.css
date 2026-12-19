@@ -1,8 +1,27 @@
-:root {
-  --md-text-font: "Maple Mono", "LXGW WenKai Screen"; 
-  --md-code-font: "Maple Mono";
+@font-face {
+  font-family: "Note Mono";
+  src: url("../assets/fonts/NoteMono-Regular.woff2") format("woff2");
+  font-display: swap;
 }
 
+@font-face {
+  font-family: "Note Mono";
+  src: url("../assets/fonts/NoteMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Note Mono";
+  src: url("../assets/fonts/NoteMono-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --md-text-font: "Note Mono", "Note Kai", "PingFang SC", "Microsoft YaHei";
+  --md-code-font: "Note Mono";
+}
 
 @media screen and (min-width: 960px) {
   /* body {

@@ -68,9 +68,6 @@ validation:
     unrecognized_links: ignore
 
 extra:
-  font_stylesheets:
-    - https://cdn.jujimeizuo.cn/maple/maplemono.css
-    - https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/jujimeizuo/
